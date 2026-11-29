@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f4c3a" id="theme-color">
+<title>Dear Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:wght@500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --foil:#c9a44c;
+  --foil-soft:#eedcab;
+  --foil-deep:#97731f;
+  --paper:#fdfbf4;
+  --paper-edge:#e9e2cf;
+  --rule:#c8d7ec;
+  --margin:#e3857d;
+  --ink:#1c2f6b;
+  --text:#231d17;
+  --muted:#675d52;
+  --sun:#b3262e;
+  --bad:#b3262e;
+  --good:#1c6b47;
+  --lh:34px;
+  --gutter:72px;
+  --ui:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --hand:"Kalam", "Segoe Print", "Comic Sans MS", cursive;
+}
+/* cover colours: each diary's owner picks one */
+body{--cover:#0f4c3a;--cover-deep:#062a1f;--cover-lite:#1f7358;--ribbon:#b3262e;--tint:#e3f0ea}
+body[data-cover="sapphire"]{--cover:#1c3d86;--cover-deep:#0c1f4d;--cover-lite:#3260bd;--ribbon:#d9981c;--tint:#e6ecf9}
+body[data-cover="ruby"]{--cover:#7d1d35;--cover-deep:#450d1b;--cover-lite:#ab3352;--ribbon:#1c7a5c;--tint:#f8e8ec}
+body[data-cover="plum"]{--cover:#4b2468;--cover-deep:#28113b;--cover-lite:#72409a;--ribbon:#d4477b;--tint:#f0e8f7}
+body[data-cover="peacock"]{--cover:#0d5a69;--cover-deep:#06333c;--cover-lite:#1e889b;--ribbon:#e0672f;--tint:#e2f2f4}
+body[data-cover="saffron"]{--cover:#b5531b;--cover-deep:#6f2e0b;--cover-lite:#d97a35;--ribbon:#1c3d86;--tint:#fbeee2}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;font-family:var(--ui);font-size:16px;line-height:1.5;color:var(--text);
+  background-color:var(--cover-deep);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(130% 95% at 18% 0%, var(--cover-lite) 0%, var(--cover) 44%, var(--cover-deep) 100%);
+}
+[hidden]{display:none !important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.on-cover :focus-visible{outline-color:var(--foil-soft)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:9px 18px;border-radius:8px;
+  border:1.5px solid var(--text);background:transparent;color:var(--text);
+  font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;
+}
+.btn:hover{background:rgba(35,29,23,.07)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn-primary{background:linear-gradient(160deg,var(--cover-lite),var(--cover) 60%);border-color:var(--cover);color:#fff}
+.btn-primary:hover{background:var(--cover)}
+.btn-danger{border-color:var(--bad);color:var(--bad)}
+.btn-danger:hover{background:rgba(179,38,46,.08)}
+.btn-foil{border-color:var(--foil);color:var(--foil-soft);border-radius:999px;padding:9px 16px}
+.btn-foil:hover{background:rgba(201,164,76,.16)}
+.btn svg,.tool svg{width:19px;height:19px;flex:none}
+.link{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.link:hover{color:#0f1c45}
+.link.danger{color:var(--bad)}
+.form-error{margin:0;color:var(--bad);font-weight:500}
+.form-ok{margin:0;color:var(--good);font-weight:500}
+.foil-text{
+  background:linear-gradient(172deg,#f6e7b6 0%,var(--foil) 36%,var(--foil-deep) 58%,#e8cf86 78%,#f3e2ae 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ---------- demo banner ---------- */
+.demo{background:linear-gradient(90deg,#e9cf85,var(--foil));color:#201a0b;padding:10px 20px;font-size:14.5px;line-height:1.45;text-align:center}
+.demo strong{font-weight:700}
+
+/* ---------- cover (sign in) ---------- */
+.cover{min-height:100vh;padding:clamp(12px,2.6vw,30px);display:flex}
+.cover-frame{
+  flex:1;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:clamp(18px,3vw,34px);
+  border:1.5px solid var(--foil);border-radius:10px;outline:1px solid rgba(201,164,76,.5);outline-offset:-9px;
+  padding:clamp(28px,5vw,60px) clamp(16px,4vw,48px) clamp(18px,3vw,30px);
+}
+.stamp{text-align:center}
+.stamp-word{display:block;font-family:var(--display);font-weight:600;line-height:.95;text-transform:uppercase;font-size:clamp(54px,11.5vw,150px);letter-spacing:.14em;margin-right:-.14em}
+.stamp-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:clamp(8px,1.4vw,16px);color:var(--foil)}
+.stamp-rule::before,.stamp-rule::after{content:"";height:1px;width:clamp(40px,9vw,120px);background:linear-gradient(90deg,transparent,var(--foil))}
+.stamp-rule::after{transform:scaleX(-1)}
+.stamp-year{font-family:var(--display);font-weight:500;font-size:clamp(18px,2.4vw,26px);letter-spacing:.34em;margin-right:-.34em;color:var(--foil-soft)}
+.plate-wrap{display:flex;align-items:center;justify-content:center;width:100%}
+.plate{
+  width:min(100%,440px);background:var(--paper);border-radius:6px;padding:30px 28px 24px;
+  border:1px solid var(--foil);box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--foil-deep),0 26px 50px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;gap:14px;
+}
+.plate :focus-visible{outline-color:var(--ink)}
+.plate label,.field label{font-size:14.5px;font-weight:500;color:var(--muted);display:block;margin-bottom:4px}
+.plate-owner{margin:0;font-family:var(--hand);font-size:34px;line-height:1.15;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.plate-note{margin:-4px 0 0;color:var(--muted);font-size:14.5px}
+.plate-fine{margin:2px 0 0;color:var(--muted);font-size:13.5px;text-align:center}
+.line-input{
+  width:100%;border:0;border-bottom:1.5px solid var(--text);background:transparent;border-radius:0;
+  padding:6px 2px;font-size:18px;min-height:44px;
+}
+.line-input.hand{font-family:var(--hand);font-size:24px;color:var(--ink)}
+.line-input:focus-visible{outline:none;border-bottom-color:var(--cover);box-shadow:0 2px 0 var(--cover)}
+.hint-text{margin:4px 0 0;font-family:var(--hand);font-size:19px;color:var(--ink);overflow-wrap:anywhere}
+.google-box{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:8px;background:var(--tint)}
+.google-box p{margin:0;font-size:15px;overflow-wrap:anywhere}
+.btn-google{background:#fff;border-color:#c9c2b3}
+.cover-foot{width:100%;display:flex;justify-content:flex-end}
+.cover-foot a{color:var(--foil-soft);font-size:14.5px;text-underline-offset:3px}
+
+/* ---------- diary ---------- */
+.shell{min-height:100vh;display:flex;flex-direction:column;padding:0 clamp(10px,2.4vw,32px) clamp(16px,2.4vw,34px)}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 4px}
+.bar h1{margin:0 auto 0 0;font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.1;overflow-wrap:anywhere}
+.badge{font-size:13.5px;font-weight:700;color:#201a0b;background:linear-gradient(90deg,#e9cf85,var(--foil));padding:5px 12px;border-radius:999px}
+.book{
+  flex:1;width:100%;max-width:1220px;margin:0 auto;display:grid;grid-template-columns:336px minmax(0,1fr);
+  background:var(--paper);border-radius:6px 14px 14px 6px;
+  box-shadow:3px 3px 0 #e0c67d,6px 6px 0 #b9973f,0 28px 60px rgba(0,0,0,.5);
+}
+.page{position:relative;min-width:0}
+.page-index{
+  padding:26px 22px 28px;border-right:1px solid var(--paper-edge);border-radius:6px 0 0 6px;
+  background:linear-gradient(to right,transparent calc(100% - 28px),rgba(35,29,23,.07)),linear-gradient(180deg,var(--tint),var(--paper) 46%);
+  display:flex;flex-direction:column;gap:22px;
+}
+.index-close{display:none}
+.cal-head{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.cal-head h2{margin:0 auto 0 0;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.1;color:var(--cover)}
+.icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1.5px solid transparent;background:transparent;color:var(--text)}
+.icon-btn:hover{background:rgba(35,29,23,.08)}
+.icon-btn svg{width:20px;height:20px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dow{font-size:13px;font-weight:600;color:var(--muted);text-align:center;padding:4px 0}
+.cal-dow.sun{color:var(--sun)}
+.cal-day{
+  position:relative;height:46px;border:2px solid transparent;border-radius:10px;background:transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5px;
+  font-weight:600;font-size:15.5px;line-height:1;
+}
+.cal-day:hover{border-color:var(--paper-edge)}
+.cal-day.sun{color:var(--sun)}
+.cal-day.has{background:var(--tint)}
+.cal-day.today{border-color:var(--foil)}
+.cal-day.sel{background:var(--cover) !important;color:#fff;border-color:var(--cover)}
+.cal-mark{font-size:12.5px;line-height:1;margin-top:4px;height:13px}
+.cal-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--cover);margin:7px auto 0}
+.cal-day.sel .cal-dot{background:#fff}
+.search{width:100%;min-height:44px;border:1.5px solid var(--text);border-radius:999px;background:#fff;padding:8px 16px;font-size:15.5px}
+.entry-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.entry-item{
+  width:100%;text-align:left;background:#fff;border:1px solid var(--paper-edge);border-left:5px solid var(--bar,var(--paper-edge));
+  padding:9px 10px;border-radius:8px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;min-height:44px;
+}
+.entry-item:hover{border-color:var(--cover);border-left-color:var(--bar,var(--cover))}
+.entry-item.sel{background:var(--tint);border-color:var(--cover);border-left-color:var(--bar,var(--cover))}
+.entry-date{font-weight:700;font-size:14.5px;white-space:nowrap}
+.entry-text{font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry-text b{font-weight:600;color:var(--text)}
+.list-empty{margin:0;color:var(--muted);font-size:15px}
+
+/* the day page */
+.page-day{
+  display:flex;flex-direction:column;padding:26px clamp(18px,3vw,44px) 0 var(--gutter);border-radius:0 14px 14px 0;
+  background-image:linear-gradient(180deg,var(--wash,transparent),transparent 230px);
+}
+.page-day::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gutter) - 18px);width:2px;background:var(--margin)}
+.ribbon{
+  position:absolute;top:-9px;right:clamp(16px,3vw,40px);width:38px;height:134px;border:0;padding:0 0 22px;
+  background:linear-gradient(to right,rgba(0,0,0,.22),transparent 28%,rgba(255,255,255,.2) 52%,transparent 76%,rgba(0,0,0,.22)),var(--ribbon);
+  color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+  display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));
+}
+.ribbon span{writing-mode:vertical-rl;font-weight:700;font-size:14.5px;letter-spacing:.08em}
+.ribbon:hover{height:142px}
+.ribbon:focus-visible{outline-offset:-4px;outline-color:#fff}
+.day-head{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 18px;padding:0 64px 14px 0;border-bottom:4px double var(--cover)}
+.day-date{display:flex;align-items:flex-end;gap:14px;margin-right:auto}
+.day-num{font-family:var(--display);font-weight:700;font-size:clamp(74px,9vw,108px);line-height:.8;color:var(--cover);letter-spacing:-.02em}
+.day-num.sun{color:var(--sun)}
+.day-words{display:flex;flex-direction:column;padding-bottom:1px}
+.day-week{font-family:var(--display);font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1}
+.day-month{font-size:16px;color:var(--muted);font-weight:500}
+.day-meta{display:flex;flex-direction:column;align-items:flex-end;font-size:13.5px;color:var(--muted);line-height:1.35;font-weight:500}
+.day-nav{display:flex;gap:2px}
+.day-body{flex:1;padding:18px 0 26px;display:flex;flex-direction:column;gap:14px}
+.moods{border:0;margin:0;padding:0;min-width:0}
+.moods legend{padding:0;font-size:14.5px;font-weight:500;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
+.mood-name{font-weight:700;color:#fff;padding:2px 10px;border-radius:999px;font-size:13.5px}
+.mood-row{display:flex;flex-wrap:wrap;gap:6px}
+.mood{
+  width:46px;height:46px;border-radius:50%;border:2.5px solid transparent;background:var(--soft);
+  font-size:24px;line-height:1;display:grid;place-items:center;padding:0;
+}
+.mood:hover{border-color:var(--m)}
+.mood[aria-pressed="true"]{border-color:var(--m);background:var(--strong);box-shadow:0 0 0 3px var(--soft)}
+.title-input{
+  width:100%;border:0;background:transparent;padding:4px 0;min-height:44px;
+  font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;color:var(--text);border-bottom:1.5px solid transparent;
+}
+.title-input::placeholder{color:#978c7e;font-weight:500}
+.title-input:focus-visible{outline:none;border-bottom-color:var(--cover)}
+.writing,.read-body{
+  font-family:var(--hand);font-size:21px;line-height:var(--lh);color:var(--ink);
+  background-image:linear-gradient(to bottom,transparent calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px));
+  background-size:100% var(--lh);background-position:0 -7px;
+}
+.writing{display:block;width:100%;min-height:calc(var(--lh) * 11);border:0;padding:0;margin:0;resize:none;overflow:hidden;background-color:transparent;caret-color:var(--ink)}
+.writing::placeholder{color:#8d99b8}
+.writing:focus-visible{outline:none;box-shadow:-10px 0 0 -7px var(--cover)}
+.read-body{white-space:pre-wrap;overflow-wrap:anywhere;min-height:calc(var(--lh) * 6);margin:0}
+.read-title{margin:0;font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2}
+.read-mood{margin:0;display:flex;align-items:center;gap:10px;font-size:30px;line-height:1}
+.read-empty{margin:0;color:var(--muted)}
+body.typed .writing,body.typed .read-body{font-family:var(--ui);font-size:18px;color:var(--text)}
+.busy .writing,.busy .title-input,.busy .mood-row{opacity:.45}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 22px;padding:14px 4px 0}
+.photos:empty{display:none}
+.photo{position:relative;background:#fff;padding:8px;border-radius:2px;box-shadow:0 1px 2px rgba(35,29,23,.3),0 10px 18px rgba(35,29,23,.14);transform:rotate(-1.1deg)}
+.photo:nth-child(even){transform:rotate(.9deg)}
+.photo::before{
+  content:"";position:absolute;top:-11px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(-3deg);z-index:1;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 5px,transparent 5px 10px),var(--tape,#f3c14b);opacity:.9;
+  box-shadow:0 1px 2px rgba(0,0,0,.12);
+}
+.photo:nth-child(4n+2)::before{--tape:#ef86ab;transform:translateX(-50%) rotate(2deg)}
+.photo:nth-child(4n+3)::before{--tape:#62c4b3}
+.photo:nth-child(4n+4)::before{--tape:#a98be8;transform:translateX(-50%) rotate(3deg)}
+.photo-open{display:block;width:100%;border:0;padding:0;background:#eee;border-radius:1px}
+.photo-open img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-remove{
+  position:absolute;top:-14px;right:-14px;z-index:2;min-width:44px;height:44px;border-radius:22px;padding:0 12px;
+  border:1.5px solid var(--text);background:var(--paper);font-weight:600;font-size:14px;display:grid;place-items:center;
+}
+.photo-remove.armed{background:var(--bad);border-color:var(--bad);color:#fff}
+.photo-remove svg{width:16px;height:16px}
+.notice{margin:0;padding:10px 14px;border-left:4px solid var(--bad);background:rgba(179,38,46,.07);font-weight:500;border-radius:0 8px 8px 0}
+.tools{
+  position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin:0 calc(clamp(18px,3vw,44px) * -1) 0 calc(var(--gutter) * -1 + 1px);
+  padding:10px clamp(18px,3vw,44px) calc(12px + env(safe-area-inset-bottom)) var(--gutter);
+  background:var(--paper);border-top:1px solid var(--paper-edge);border-radius:0 0 14px 0;
+}
+.tool{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid transparent;background:var(--tint);font-weight:600;font-size:15px;color:var(--cover)}
+.tool:hover{border-color:var(--cover)}
+.tool[aria-pressed="true"],.tool[aria-expanded="true"]{border-color:var(--cover)}
+.save-status{margin-left:auto;font-size:14.5px;color:var(--muted);text-align:right}
+.save-status.bad{color:var(--bad);font-weight:500}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:100%;padding-top:4px}
+.confirm p{margin:0 auto 0 0;font-weight:500}
+
+/* emoji picker */
+.emoji-pop{
+  position:absolute;left:var(--gutter);bottom:calc(100% + 8px);width:min(396px,calc(100vw - 40px));
+  background:#fff;border:1.5px solid var(--cover);border-radius:14px;box-shadow:0 16px 34px rgba(0,0,0,.26);display:flex;flex-direction:column;overflow:hidden;
+}
+.emoji-tabs{display:flex;flex-wrap:wrap;gap:3px;padding:8px;border-bottom:1px solid var(--paper-edge);background:var(--tint)}
+.emoji-tab{flex:none;min-height:38px;padding:6px 11px;border-radius:999px;border:0;background:transparent;font-weight:600;font-size:14px}
+.emoji-tab:hover{background:rgba(35,29,23,.08)}
+.emoji-tab[aria-selected="true"]{background:var(--cover);color:#fff}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);padding:6px;max-height:232px;overflow-y:auto}
+.emoji{height:42px;border:0;background:transparent;border-radius:8px;font-size:24px;line-height:1;padding:0}
+.emoji:hover{background:var(--tint)}
+
+/* dialogs */
+dialog{border:0;padding:0;border-radius:12px;max-width:min(560px,calc(100vw - 28px));width:100%;color:var(--text);background:var(--paper);box-shadow:0 0 0 1px var(--foil),0 24px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(8,12,10,.74)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:16px}
+.dlg h2{margin:0;font-family:var(--display);font-weight:600;font-size:28px;line-height:1.1;color:var(--cover)}
+.dlg p{margin:0}
+.copy-row{display:flex;gap:8px}
+.copy-row input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--text);border-radius:8px;background:#fff;padding:8px 10px;font-size:14.5px}
+.field label{color:var(--text);font-weight:600}
+.field small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:10px;border:2px solid var(--paper-edge);background:#fff;font-weight:600;font-size:14.5px;min-height:44px}
+.swatch i{width:54px;height:66px;border-radius:3px 7px 7px 3px;box-shadow:inset 5px 0 0 rgba(0,0,0,.22),inset 0 0 0 1px rgba(201,164,76,.9),0 4px 8px rgba(0,0,0,.2);background:var(--c)}
+.swatch[aria-pressed="true"]{border-color:var(--foil-deep);background:#fbf3dc}
+#lightbox{background:transparent;box-shadow:none;max-width:96vw;width:auto;max-height:96vh;overflow:visible}
+#lightbox img{display:block;max-width:94vw;max-height:84vh;border:10px solid #fff;border-radius:2px}
+#lightbox .btn{margin:12px auto 0;display:flex;background:var(--paper)}
+
+/* ---------- admin ---------- */
+.admin{min-height:100vh;padding:clamp(12px,3vw,40px);display:flex;justify-content:center;align-items:flex-start}
+.sheet{width:min(100%,860px);background:var(--paper);border-radius:12px;padding:clamp(18px,4vw,40px);box-shadow:0 0 0 1px var(--foil),0 22px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:26px}
+.sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:4px double var(--cover);padding-bottom:12px}
+.sheet h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(36px,6vw,48px);line-height:1;color:var(--cover)}
+.sheet h2{margin:0 0 12px;font-family:var(--display);font-weight:600;font-size:26px;line-height:1.15}
+.stack{display:flex;flex-direction:column;gap:14px}
+.box-input{width:100%;min-height:44px;border:1.5px solid var(--text);border-radius:8px;background:#fff;padding:8px 12px;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{border-radius:12px;padding:16px 16px 14px;color:#fff;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tile b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(30px,6vw,44px);line-height:1}
+.tile span{font-size:14.5px;font-weight:500;opacity:.92}
+.admin-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.admin-list > li{padding:16px;border:1px solid var(--paper-edge);border-left:6px solid var(--c,var(--cover));border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.admin-name{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.1;overflow-wrap:anywhere}
+.admin-meta{margin:0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.people{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.person{border:1px solid var(--paper-edge);border-radius:10px;background:#fff;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;background:var(--c)}
+.person-name{font-weight:700;font-size:16.5px;overflow-wrap:anywhere}
+.person-sub{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.person-count{text-align:right;line-height:1.15}
+.person-count b{display:block;font-family:var(--display);font-weight:700;font-size:28px;color:var(--cover)}
+.person-count span{font-size:13.5px;color:var(--muted)}
+.person-foot{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14.5px;color:var(--muted)}
+.person-foot .link{min-height:44px;display:inline-flex;align-items:center}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--fg)}
+.times{grid-column:1 / -1;list-style:none;margin:4px 0 0;padding:10px 12px;border-radius:8px;background:var(--tint);display:flex;flex-direction:column;gap:6px;font-size:14.5px;max-height:260px;overflow:auto}
+.times li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
+.times b{font-weight:600}
+select.box-input{appearance:auto}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  :root{--gutter:40px}
+  .book{grid-template-columns:minmax(0,1fr);border-radius:6px 12px 12px 6px}
+  .page-index{display:none}
+  .book.index-open .page-index{display:flex;position:fixed;inset:0;z-index:30;overflow-y:auto;background:var(--paper);background-image:linear-gradient(180deg,var(--tint),var(--paper) 40%);border:0;border-radius:0;padding:18px 16px 28px}
+  .book.index-open .index-close{display:inline-flex;align-self:flex-end}
+  .page-day{padding-top:22px;border-radius:6px 12px 12px 6px}
+  .day-head{padding-right:52px}
+  .day-meta{display:none}
+  .ribbon{width:34px;height:112px}
+  .tools{border-radius:0 0 12px 6px}
+  .emoji-pop{left:10px}
+  .save-status{order:5;width:100%;margin:0;text-align:left}
+  .grid2{grid-template-columns:1fr}
+}
+@media (min-width:901px){ #index-btn{display:none} }
+@media (max-width:560px){
+  .tool span.lbl{display:none}
+  .tool{padding:8px 13px}
+  .day-head{gap:6px 10px}
+  .bar{flex-wrap:wrap;justify-content:flex-end;padding:12px 2px;gap:8px}
+  .bar h1{flex:1 1 100%}
+  .bar .btn{flex:1 1 0;padding:9px 6px;font-size:14.5px}
+  .bar .btn svg{display:none}
+  .plate{padding:26px 20px 20px}
+  .tiles{gap:8px}
+  .tile{padding:12px 10px}
+  .tile span{font-size:13px}
+  .person{grid-template-columns:auto minmax(0,1fr)}
+  .person-count{grid-column:1 / -1;text-align:left;display:flex;align-items:baseline;gap:8px}
+  .person-count b{display:inline}
+  .swatch i{width:44px;height:54px}
+  .copy-row{flex-wrap:wrap}
+  .copy-row input{flex:1 1 100%}
+  .copy-row .btn{flex:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  body{transition:background-color .35s ease}
+  .ribbon{transition:height .18s ease}
+  .mood{transition:box-shadow .15s ease,border-color .15s ease}
+  .page-turn{animation:turn .22s ease-out}
+  @keyframes turn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" id="demo-banner" hidden>
+  <strong>Demo mode.</strong> Entries are saved only in this browser. Add your Supabase details in <code>config.js</code> to put the diary online.
+  Try it now: name <strong>Demo</strong>, password <strong>demo</strong>. Admin password: <strong>admin</strong>.
+</div>
+
+<!-- ============ Cover: sign in ============ -->
+<main class="cover on-cover" id="view-cover" hidden>
+  <div class="cover-frame">
+    <div class="stamp" aria-hidden="true">
+      <span class="stamp-word foil-text">Diary</span>
+      <div class="stamp-rule"><span class="stamp-year" id="cover-year"></span></div>
+    </div>
+    <div class="plate-wrap">
+      <form class="plate" id="login-form" autocomplete="off" novalidate>
+        <h1 class="sr-only">Open a diary</h1>
+        <div id="name-field">
+          <label for="login-name">This diary belongs to</label>
+          <input class="line-input hand" id="login-name" type="text" autocomplete="username" autocapitalize="words" spellcheck="false" maxlength="40">
+        </div>
+        <div id="owner-field" hidden>
+          <label>This diary belongs to</label>
+          <p class="plate-owner" id="plate-owner"></p>
+        </div>
+        <p class="plate-note" id="read-note" hidden></p>
+        <div class="google-box" id="google-box" hidden>
+          <p id="google-who" hidden></p>
+          <button type="button" class="btn btn-google" id="google-btn">Continue with Google</button>
+          <button type="button" class="link" id="google-switch" hidden>Use a different Google account</button>
+        </div>
+        <div id="reader-field" hidden>
+          <label for="login-reader">Your name</label>
+          <input class="line-input" id="login-reader" type="text" autocomplete="name" autocapitalize="words" maxlength="60">
+        </div>
+        <div id="password-field">
+          <label for="login-password">Password</label>
+          <input class="line-input" id="login-password" type="password" autocomplete="current-password" maxlength="200">
+        </div>
+        <div id="hint-box">
+          <button type="button" class="link" id="hint-btn">Show the password hint</button>
+          <p class="hint-text" id="hint-text" hidden></p>
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit" id="login-submit">Open diary</button>
+        <p class="plate-fine" id="visit-note" hidden>Visits to this diary are noted for its owner.</p>
+      </form>
+    </div>
+    <div class="cover-foot"><a href="?admin=1">Admin</a></div>
+  </div>
+</main>
+
+<!-- ============ The diary ============ -->
+<div class="shell" id="view-diary" hidden>
+  <header class="bar on-cover">
+    <h1 class="foil-text" id="diary-title"></h1>
+    <span class="badge" id="read-badge" hidden>Reading only</span>
+    <button class="btn btn-foil" id="index-btn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>
+      Calendar
+    </button>
+    <button class="btn btn-foil" id="cover-btn" type="button">Cover</button>
+    <button class="btn btn-foil" id="share-btn" type="button">Share</button>
+    <button class="btn btn-foil" id="lock-btn" type="button">Lock</button>
+  </header>
+
+  <div class="book" id="book">
+    <aside class="page page-index" id="page-index" aria-label="Calendar and entries">
+      <button class="btn index-close" id="index-close" type="button">Back to the page</button>
+      <section>
+        <div class="cal-head">
+          <h2 id="cal-title"></h2>
+          <button class="icon-btn" id="cal-prev" type="button" aria-label="Previous month">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="icon-btn" id="cal-next" type="button" aria-label="Next month">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </section>
+      <section class="stack">
+        <div>
+          <label class="sr-only" for="search">Search the entries</label>
+          <input class="search" id="search" type="search" placeholder="Search the entries" autocomplete="off">
+        </div>
+        <ul class="entry-list" id="entry-list"></ul>
+        <p class="list-empty" id="list-empty" hidden></p>
+      </section>
+    </aside>
+
+    <main class="page page-day" id="page-day">
+      <button class="ribbon" id="today-ribbon" type="button" aria-label="Go to today's page"><span>Today</span></button>
+      <header class="day-head">
+        <div class="day-date">
+          <span class="day-num" id="day-num"></span>
+          <div class="day-words">
+            <span class="day-week" id="day-week"></span>
+            <span class="day-month" id="day-month"></span>
+          </div>
+        </div>
+        <div class="day-meta" aria-hidden="true">
+          <span id="day-count"></span>
+          <span id="day-weekno"></span>
+        </div>
+        <div class="day-nav">
+          <button class="icon-btn" id="prev-day" type="button" aria-label="Previous day">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="icon-btn" id="next-day" type="button" aria-label="Next day">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="day-body" id="day-body">
+        <div class="stack" id="write-mode">
+          <fieldset class="moods">
+            <legend>How was the day? <span class="mood-name" id="mood-name" hidden></span></legend>
+            <div class="mood-row" id="mood-row"></div>
+          </fieldset>
+          <div>
+            <label class="sr-only" for="entry-title">Title for this day</label>
+            <input class="title-input" id="entry-title" type="text" maxlength="200" placeholder="Give the day a title, if you like" autocomplete="off">
+          </div>
+          <div>
+            <label class="sr-only" for="entry-body">What happened today</label>
+            <textarea class="writing" id="entry-body" rows="11" placeholder="Dear Diary," spellcheck="true"></textarea>
+          </div>
+        </div>
+        <div class="stack" id="read-mode" hidden>
+          <p class="read-mood" id="read-mood"></p>
+          <h2 class="read-title" id="read-title"></h2>
+          <p class="read-body" id="read-body"></p>
+          <p class="read-empty" id="read-empty">Nothing was written on this day.</p>
+        </div>
+        <div class="photos" id="photos"></div>
+        <p class="notice" id="day-notice" role="alert" hidden></p>
+      </div>
+
+      <footer class="tools" id="tools">
+        <div class="emoji-pop" id="emoji-pop" role="dialog" aria-label="Pick an emoji" hidden>
+          <div class="emoji-tabs" id="emoji-tabs" role="tablist"></div>
+          <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+        <button class="tool" id="emoji-btn" type="button" aria-label="Emoji" aria-expanded="false" aria-controls="emoji-pop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 14.200c.9 1.300 2.100 1.900 3.500 1.900s2.600-.6 3.500-1.900M9.200 9.800h.01M14.800 9.800h.01"/></svg>
+          <span class="lbl">Emoji</span>
+        </button>
+        <button class="tool" id="photo-btn" type="button" aria-label="Add photos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="6.500" width="17" height="13" rx="2"/><path d="M8.500 6.500l1.300-2.200h4.400l1.300 2.200"/><circle cx="12" cy="13" r="3.300"/></svg>
+          <span class="lbl">Add photos</span>
+        </button>
+        <input type="file" id="photo-input" accept="image/*" multiple hidden>
+        <button class="tool" id="font-btn" type="button" aria-label="Handwriting" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c2.500-1 3.300-3.300 4.800-7.200C9.700 9.400 10.500 6 12.300 6c1.700 0 1.400 3-.4 5.700C10.500 13.800 9 15 9.600 16.400c.7 1.500 3-.3 4.200-1.900.5 1.700 1.500 2.100 2.700 1.500 1-.5 2-1.600 3.500-1.600"/></svg>
+          <span class="lbl">Handwriting</span>
+        </button>
+        <span class="save-status" id="save-status" role="status"></span>
+        <button class="btn btn-primary" id="save-btn" type="button">Save</button>
+        <button class="link danger" id="delete-btn" type="button" hidden>Delete this page</button>
+        <div class="confirm" id="delete-confirm" hidden>
+          <p id="delete-question"></p>
+          <button class="btn btn-danger" id="delete-yes" type="button">Delete page</button>
+          <button class="btn" id="delete-no" type="button">Keep it</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ============ Admin ============ -->
+<main class="admin on-cover" id="view-admin" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h1>Admin</h1>
+      <a class="link" href="./">Back to the diary</a>
+    </div>
+
+    <form class="stack" id="admin-login" novalidate>
+      <div class="field">
+        <label for="admin-password">Admin password</label>
+        <input class="box-input" id="admin-password" type="password" autocomplete="current-password" maxlength="200">
+      </div>
+      <p class="form-error" id="admin-error" role="alert" hidden></p>
+      <div><button class="btn btn-primary" type="submit">Open admin</button></div>
+    </form>
+
+    <div class="stack" id="admin-panel" hidden style="gap:28px">
+      <div class="tiles" id="admin-tiles"></div>
+
+      <section>
+        <h2>Diaries</h2>
+        <ul class="admin-list" id="admin-list"></ul>
+        <p class="list-empty" id="admin-empty" hidden>No diaries yet. Add the first one below.</p>
+      </section>
+
+      <section id="visitors">
+        <h2>Who opened the diaries</h2>
+        <div class="stack">
+          <div class="row">
+            <label class="sr-only" for="visit-filter">Show visits for</label>
+            <select class="box-input" id="visit-filter" style="flex:1 1 220px;width:auto"></select>
+            <button class="btn" type="button" id="visit-refresh">Refresh</button>
+          </div>
+          <p class="admin-meta" id="visit-summary"></p>
+          <ul class="people" id="people"></ul>
+          <p class="admin-meta">A visit is noted as soon as a diary's link is opened, even if the visitor never signs in. Names typed by readers are not checked. A name with the Google chip is verified by Google. Visits less than half an hour apart count as one.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Add a diary</h2>
+        <form class="stack" id="admin-create" novalidate autocomplete="off">
+          <div class="grid2">
+            <div class="field">
+              <label for="new-name">Name</label>
+              <input class="box-input" id="new-name" type="text" maxlength="40" autocomplete="off">
+              <small>The person types this to open the diary.</small>
+            </div>
+            <div class="field">
+              <label for="new-password">Password</label>
+              <input class="box-input" id="new-password" type="text" maxlength="200" autocomplete="off">
+              <small>At least 4 characters.</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="new-hint">Password hint</label>
+            <input class="box-input" id="new-hint" type="text" maxlength="200" autocomplete="off">
+            <small>Anyone with the link can see the hint, so don't write the password itself.</small>
+          </div>
+          <p class="form-error" id="create-error" role="alert" hidden></p>
+          <p class="form-ok" id="create-ok" role="status" hidden></p>
+          <div><button class="btn btn-primary" type="submit">Add diary</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ Dialogs ============ -->
+<dialog id="share-dialog" aria-labelledby="share-h">
+  <div class="dlg">
+    <h2 id="share-h">Share this diary</h2>
+    <div class="field">
+      <label for="share-read">Link for readers</label>
+      <div class="copy-row">
+        <input id="share-read" type="text" readonly>
+        <button class="btn" type="button" data-copy="share-read">Copy</button>
+      </div>
+      <small>It asks for the password and shows the hint. The diary opens for reading only.</small>
+    </div>
+    <div class="field">
+      <label for="share-own">Your own link</label>
+      <div class="copy-row">
+        <input id="share-own" type="text" readonly>
+        <button class="btn" type="button" data-copy="share-own">Copy</button>
+      </div>
+      <small>Bookmark this one. It skips the name and opens ready to write.</small>
+    </div>
+    <p>Send the password yourself, in a message or a call. It is never part of the link.</p>
+    <div><button class="btn btn-primary" type="button" id="share-close">Done</button></div>
+  </div>
+</dialog>
+
+<dialog id="cover-dialog" aria-labelledby="cover-h">
+  <div class="dlg">
+    <h2 id="cover-h">Choose your cover</h2>
+    <div class="swatches" id="swatches"></div>
+    <p class="form-error" id="cover-error" role="alert" hidden></p>
+    <div><button class="btn btn-primary" type="button" id="cover-close">Done</button></div>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-label="Photo">
+  <img id="lightbox-img" alt="Photo from the diary">
+  <button class="btn" type="button" id="lightbox-close">Close photo</button>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Small helpers
+  ------------------------------------------------------------------ */
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, props) {
+    var node = document.createElement(tag), i, k;
+    if (props) for (k in props) {
+      if (k === 'text') node.textContent = props[k];
+      else if (k === 'class') node.className = props[k];
+      else if (k.slice(0, 2) === 'on') node.addEventListener(k.slice(2), props[k]);
+      else node.setAttribute(k, props[k]);
+    }
+    for (i = 2; i < arguments.length; i++) if (arguments[i]) node.appendChild(arguments[i]);
+    return node;
+  }
+  function show(node, on) { node.hidden = !on; }
+  function setText(node, text) { node.textContent = text; show(node, !!text); }
+  function store(kind, key, value) {
+    try {
+      var s = kind === 'session' ? sessionStorage : localStorage;
+      if (value === undefined) return s.getItem(key);
+      if (value === null) s.removeItem(key); else s.setItem(key, value);
+    } catch (e) {}
+    return null;
+  }
+  function tint(hex, alpha) {
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + alpha + ')';
+  }
+
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function toStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fromStr(s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
+  function todayStr() { return toStr(new Date()); }
+  function addDays(s, n) { var d = fromStr(s); d.setDate(d.getDate() + n); return toStr(d); }
+  function dayOfYear(d) { return Math.round((d - new Date(d.getFullYear(), 0, 0, 12)) / 864e5); }
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dn = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - dn);
+    return Math.ceil(((t - new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / 864e5 + 1) / 7);
+  }
+  function shortDate(s) { var d = fromStr(s); return DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''); }
+  function longDate(s) { var d = fromStr(s); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function clock(d) { return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  function timeNow() { return clock(new Date()); }
+  function dateTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear() + ' at ' + clock(d);
+  }
+  function possessive(name) { return name + (/s$/i.test(name) ? "'" : "'s") + ' diary'; }
+
+  /* ---- this browser: a random id and a plain description, for the visitor log ---- */
+  var DEVICE = store('local', 'dear-diary-device');
+  if (!DEVICE || !/^[a-z0-9]{12,32}$/.test(DEVICE)) {
+    var bytes = new Uint8Array(8);
+    (window.crypto || window.msCrypto).getRandomValues(bytes);
+    DEVICE = Array.prototype.map.call(bytes, function (b) { return pad(b.toString(16)); }).join('');
+    store('local', 'dear-diary-device', DEVICE);
+  }
+  var AGENT = (function () {
+    var u = navigator.userAgent || '';
+    var b = /Edg\//.test(u) ? 'Edge' : /OPR\/|Opera/.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\/|CriOS/.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'A browser';
+    var o = /Android/.test(u) ? 'Android' : /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Windows/.test(u) ? 'Windows' : /Mac OS X/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'a device';
+    return b + ' on ' + o;
+  })();
+
+  /* ------------------------------------------------------------------
+     Talking to the database (or to this browser, in demo mode)
+  ------------------------------------------------------------------ */
+  var CFG = window.DIARY_CONFIG || {};
+  var ONLINE = typeof CFG.supabaseUrl === 'string' && /^https?:\/\/\S+$/.test(CFG.supabaseUrl) && !/YOUR-/i.test(CFG.supabaseUrl) &&
+               typeof CFG.supabaseKey === 'string' && CFG.supabaseKey.length > 20 && !/YOUR-/i.test(CFG.supabaseKey);
+  var BASE = ONLINE ? CFG.supabaseUrl.replace(/\/+$/, '') : '';
+  var GOOGLE_ON = ONLINE && CFG.googleSignIn === true;
+
+  /* ---- optional Google sign-in for readers (through Supabase Auth) ---- */
+  var GOOGLE_KEY = 'dear-diary-google';
+  var G = { token: '', name: '', email: '', exp: 0 };
+  var googleProblem = '';
+  function decodeJwt(t) {
+    try {
+      var b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      return JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(b), function (c) { return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2); }).join('')));
+    } catch (e) { return null; }
+  }
+  function googleLive() { return !!G.token && G.exp * 1000 > Date.now() + 15000; }
+  function googleForget() { G = { token: '', name: '', email: '', exp: 0 }; store('session', GOOGLE_KEY, null); }
+  (function comeBackFromGoogle() {
+    var hash = location.hash || '';
+    if (hash.indexOf('access_token=') > -1 || hash.indexOf('error') > -1) {
+      var h = new URLSearchParams(hash.slice(1)), t = h.get('access_token'), p = t && decodeJwt(t);
+      if (p && p.email) {
+        var meta = p.user_metadata || {};
+        G = { token: t, name: meta.full_name || meta.name || '', email: p.email, exp: p.exp || 0 };
+        store('session', GOOGLE_KEY, JSON.stringify(G));
+      } else if (h.get('error_description') || h.get('error')) {
+        googleProblem = 'Google sign-in did not finish: ' + (h.get('error_description') || h.get('error')).replace(/\+/g, ' ');
+      }
+      var back = store('session', 'dear-diary-return') || '';
+      store('session', 'dear-diary-return', null);
+      history.replaceState(null, '', location.pathname + (location.search || back));
+    } else {
+      try { var saved = JSON.parse(store('session', GOOGLE_KEY)); if (saved && saved.token) G = saved; } catch (e) {}
+      if (!googleLive()) googleForget();
+    }
+  })();
+  function googleStart() {
+    store('session', 'dear-diary-return', location.search);
+    location.href = BASE + '/auth/v1/authorize?provider=google&prompt=select_account&redirect_to=' + encodeURIComponent(location.origin + location.pathname);
+  }
+
+  function api(fn, args, retried) {
+    if (!ONLINE) return demoApi(fn, args);
+    var bearer = googleLive() ? G.token : CFG.supabaseKey;
+    return fetch(BASE + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': CFG.supabaseKey, 'Authorization': 'Bearer ' + bearer },
+      body: JSON.stringify(args)
+    }).then(function (res) {
+      if (res.status === 401 && bearer !== CFG.supabaseKey && !retried) { googleForget(); return api(fn, args, true); }
+      if (!res.ok) return { ok: false, error: res.status === 404 ? 'not_installed' : (res.status === 401 || res.status === 403 ? 'bad_key' : 'server') };
+      return res.json().then(function (data) { return data && typeof data === 'object' ? data : { ok: false, error: 'server' }; });
+    }).catch(function () { return { ok: false, error: 'network' }; });
+  }
+
+  var MESSAGES = {
+    invalid: "That name and password don't match. Check both and try again.",
+    locked: 'Too many wrong tries. Wait 15 minutes, then try again.',
+    network: "Can't reach the diary. Check your internet and try again.",
+    server: "The diary's database isn't answering. If the diary has been unused for a week, open Supabase and press Resume project.",
+    not_installed: "The database isn't set up yet, or is an older version. Run setup.sql in the Supabase SQL Editor.",
+    bad_key: 'Supabase refused the key in config.js. Copy the publishable key again.',
+    not_setup: "No admin password has been set. In the Supabase SQL Editor, run: select diary.set_admin_password('your password');",
+    not_found: "There's no diary with that name.",
+    exists: 'A diary with that name already exists. Pick a different name.',
+    bad_name: 'The name needs 2 to 40 characters.',
+    short_password: 'The password needs at least 4 characters.',
+    bad_image: "That file isn't a photo this diary can keep. Try a JPG or PNG.",
+    too_big: 'That photo is too large even after shrinking. Try a smaller one.',
+    too_many: 'A page holds up to 10 photos. Remove one to add another.',
+    too_long: 'This page is too long to save. Move part of it to another day.',
+    bad_date: "That date isn't valid.",
+    bad_cover: "That cover colour isn't available.",
+    demo_full: "This browser's demo storage is full. Remove some photos, or connect Supabase for real storage."
+  };
+  function msg(code) { return MESSAGES[code] || MESSAGES.server; }
+
+  /* ---- demo mode: the same functions, kept in this browser only ---- */
+  var DEMO_KEY = 'dear-diary-demo-v2';
+  var COVER_IDS = ['emerald', 'sapphire', 'ruby', 'plum', 'peacock', 'saffron'];
+  function demoLoad() {
+    try { var d = JSON.parse(localStorage.getItem(DEMO_KEY)); if (d && d.diaries) return d; } catch (e) {}
+    return { admin: 'admin', diaries: { demo: { name: 'Demo', password: 'demo', hint: 'It is the word demo', cover: 'emerald', created_at: new Date().toISOString(), entries: {}, views: [] } } };
+  }
+  function demoLog(diary, mode, viewer, device, agent) {
+    var rank = { link: 1, read: 2, write: 3 }, now = Date.now(), i, v;
+    diary.views = diary.views || [];
+    for (i = 0; i < diary.views.length; i++) {
+      v = diary.views[i];
+      if (now - new Date(v.at) < 18e5 && v.device === device) {
+        if (rank[mode] > rank[v.mode]) v.mode = mode;
+        if (viewer) v.viewer = viewer;
+        if (agent) v.agent = agent;
+        return;
+      }
+    }
+    diary.views.unshift({ viewer: viewer || '', mode: mode, at: new Date().toISOString(), device: device, agent: agent, email: '' });
+    diary.views = diary.views.slice(0, 300);
+  }
+  function demoApi(fn, a) {
+    return new Promise(function (resolve) {
+      var db = demoLoad();
+      var key = function (s) { return String(s || '').trim().toLowerCase(); };
+      var diary = db.diaries[key(a.p_name)];
+      var authed = !!diary && diary.password === a.p_password && !!a.p_password;
+      var isAdmin = a.p_admin_password === db.admin;
+      var isAdminFn = fn.indexOf('diary_admin_') === 0;
+      var readOnlyFns = { diary_hint: 1, diary_get_entry: 1, diary_search: 1, diary_admin_list: 1, diary_admin_views: 1 };
+      var out, e, d, id, n, list;
+      try {
+        if (fn === 'diary_hint' || fn === 'diary_visit') {
+          if (!diary) out = { ok: false, error: 'not_found' };
+          else {
+            if (fn === 'diary_visit') demoLog(diary, 'link', '', a.p_device || '', a.p_agent || '');
+            out = { ok: true, name: diary.name, hint: diary.hint, cover: diary.cover || 'emerald' };
+          }
+        } else if (isAdminFn && !isAdmin) {
+          out = { ok: false, error: 'invalid' };
+        } else if (fn === 'diary_admin_views') {
+          list = [];
+          Object.keys(db.diaries).forEach(function (k) {
+            var x = db.diaries[k];
+            if (a.p_name && key(a.p_name) !== k) return;
+            (x.views || []).forEach(function (v) {
+              list.push({ diary: x.name, at: v.at, mode: v.mode, viewer: v.viewer, email: v.email || '', device: String(v.device || '').slice(0, 6), agent: v.agent || '' });
+            });
+          });
+          list.sort(function (p, q) { return new Date(q.at) - new Date(p.at); });
+          out = { ok: true, views: list.slice(0, 1000) };
+        } else if (fn === 'diary_admin_list') {
+          out = { ok: true, diaries: Object.keys(db.diaries).map(function (k) {
+            var x = db.diaries[k], dates = Object.keys(x.entries).sort(), vs = x.views || [];
+            return { name: x.name, hint: x.hint, cover: x.cover || 'emerald', created_at: x.created_at, entries: dates.length, last_entry: dates.length ? dates[dates.length - 1] : null,
+                     views: vs.length, last_view: vs.length ? vs[0].at : null };
+          }) };
+        } else if (fn === 'diary_admin_create') {
+          n = String(a.p_name || '').trim().replace(/\s+/g, ' ');
+          if (n.length < 2 || n.length > 40) out = { ok: false, error: 'bad_name' };
+          else if (String(a.p_password || '').length < 4) out = { ok: false, error: 'short_password' };
+          else if (db.diaries[key(n)]) out = { ok: false, error: 'exists' };
+          else { db.diaries[key(n)] = { name: n, password: a.p_password, hint: String(a.p_hint || '').trim(), cover: 'emerald', created_at: new Date().toISOString(), entries: {}, views: [] }; out = { ok: true, name: n }; }
+        } else if (fn === 'diary_admin_update') {
+          if (!diary) out = { ok: false, error: 'not_found' };
+          else if (a.p_new_password && a.p_new_password.length < 4) out = { ok: false, error: 'short_password' };
+          else { if (a.p_new_password) diary.password = a.p_new_password; if (a.p_new_hint != null) diary.hint = String(a.p_new_hint).trim(); out = { ok: true }; }
+        } else if (fn === 'diary_admin_delete') {
+          if (!diary) out = { ok: false, error: 'not_found' }; else { delete db.diaries[key(a.p_name)]; out = { ok: true }; }
+        } else if (!authed) {
+          out = { ok: false, error: 'invalid' };
+        } else if (fn === 'diary_open') {
+          var vMode = a.p_mode === 'read' ? 'read' : 'write';
+          demoLog(diary, vMode, vMode === 'write' ? diary.name : String(a.p_viewer || '').trim(), a.p_device || '', a.p_agent || '');
+          out = { ok: true, name: diary.name, hint: diary.hint, cover: diary.cover || 'emerald', entries: Object.keys(diary.entries).sort().reverse().map(function (date) {
+            var x = diary.entries[date];
+            return { date: date, title: x.title, mood: x.mood, snippet: x.body.slice(0, 160), photos: x.photos.length };
+          }) };
+        } else if (fn === 'diary_set_cover') {
+          if (COVER_IDS.indexOf(a.p_cover) < 0) out = { ok: false, error: 'bad_cover' };
+          else { diary.cover = a.p_cover; out = { ok: true, cover: a.p_cover }; }
+        } else if (fn === 'diary_get_entry') {
+          e = diary.entries[a.p_date];
+          out = { ok: true, entry: e ? { date: a.p_date, title: e.title, mood: e.mood, body: e.body, updated_at: e.updated_at, photos: e.photos } : null };
+        } else if (fn === 'diary_save_entry') {
+          e = diary.entries[a.p_date] || (diary.entries[a.p_date] = { photos: [] });
+          e.title = a.p_title || ''; e.mood = a.p_mood || ''; e.body = a.p_body || ''; e.updated_at = new Date().toISOString();
+          out = { ok: true, updated_at: e.updated_at };
+        } else if (fn === 'diary_delete_entry') {
+          delete diary.entries[a.p_date]; out = { ok: true };
+        } else if (fn === 'diary_add_photo') {
+          e = diary.entries[a.p_date] || (diary.entries[a.p_date] = { title: '', mood: '', body: '', photos: [] });
+          if (!/^data:image\/(jpeg|png|webp|gif);base64,/.test(a.p_data || '')) out = { ok: false, error: 'bad_image' };
+          else if (e.photos.length >= 10) out = { ok: false, error: 'too_many' };
+          else { id = 'p' + Date.now() + Math.random().toString(16).slice(2); e.photos.push({ id: id, data: a.p_data }); out = { ok: true, id: id }; }
+        } else if (fn === 'diary_delete_photo') {
+          for (d in diary.entries) diary.entries[d].photos = diary.entries[d].photos.filter(function (p) { return p.id !== a.p_photo_id; });
+          out = { ok: true };
+        } else if (fn === 'diary_search') {
+          var q = key(a.p_query);
+          out = { ok: true, dates: !q ? [] : Object.keys(diary.entries).filter(function (date) {
+            var x = diary.entries[date]; return (x.body + '\n' + x.title).toLowerCase().indexOf(q) > -1;
+          }).sort().reverse() };
+        } else {
+          out = { ok: false, error: 'server' };
+        }
+        if (out.ok && !readOnlyFns[fn]) localStorage.setItem(DEMO_KEY, JSON.stringify(db));
+      } catch (err) {
+        out = { ok: false, error: 'demo_full' };
+      }
+      resolve(out);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     State
+  ------------------------------------------------------------------ */
+  var SESSION_KEY = 'dear-diary-session';
+  var S = {
+    name: '', password: '', readOnly: false, cover: 'emerald',
+    metas: {},          // date -> {date,title,mood,snippet,photos}
+    cache: {},          // date -> full entry
+    date: todayStr(), month: null, entry: null,
+    dirty: false, saving: null, timer: null, loadToken: 0,
+    search: '', searchDates: null, lastField: null
+  };
+  var params = new URLSearchParams(location.search);
+  var linkName = (params.get('d') || '').trim();
+  var linkRead = params.get('mode') === 'read';
+
+  var COVERS = [['emerald', 'Emerald', '#0f4c3a'], ['sapphire', 'Sapphire', '#1c3d86'], ['ruby', 'Ruby', '#7d1d35'],
+                ['plum', 'Plum', '#4b2468'], ['peacock', 'Peacock', '#0d5a69'], ['saffron', 'Saffron', '#b5531b']];
+  function coverHex(id) { for (var i = 0; i < COVERS.length; i++) if (COVERS[i][0] === id) return COVERS[i][2]; return COVERS[0][2]; }
+  function setCover(id) {
+    if (COVER_IDS.indexOf(id) < 0) id = 'emerald';
+    S.cover = id;
+    document.body.setAttribute('data-cover', id);
+    $('theme-color').setAttribute('content', coverHex(id));
+  }
+
+  function call(fn, extra) {
+    var args = { p_name: S.name, p_password: S.password }, k;
+    for (k in extra) args[k] = extra[k];
+    return api(fn, args).then(function (r) {
+      if (!r.ok && r.error === 'invalid') { lock("This diary's password has changed. Sign in again."); }
+      return r;
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Cover: sign in
+  ------------------------------------------------------------------ */
+  var views = { cover: $('view-cover'), diary: $('view-diary'), admin: $('view-admin') };
+  function view(name) { for (var k in views) show(views[k], k === name); window.scrollTo(0, 0); }
+  var needGoogle = false;
+
+  function showCover(message) {
+    view('cover');
+    document.title = 'Dear Diary';
+    $('cover-year').textContent = String(new Date().getFullYear());
+    $('login-password').value = '';
+    setText($('login-error'), message || googleProblem || '');
+    show($('hint-text'), false); show($('hint-btn'), true);
+    show($('name-field'), true); show($('owner-field'), false);
+    show($('read-note'), false); show($('reader-field'), false); show($('google-box'), false);
+    show($('password-field'), true); show($('hint-box'), true); show($('login-submit'), true); show($('visit-note'), false);
+    needGoogle = false;
+    if (!linkName) { $('login-name').focus(); return; }
+
+    api('diary_visit', { p_name: linkName, p_device: DEVICE, p_agent: AGENT }).then(function (r) {
+      if (!r.ok) {
+        $('login-name').value = linkName;
+        if (!message) setText($('login-error'), r.error === 'not_found' ? 'There is no diary called "' + linkName + '". Check the link, or type the name here.' : msg(r.error));
+        return;
+      }
+      setCover(r.cover);
+      show($('name-field'), false); show($('owner-field'), true);
+      $('plate-owner').textContent = r.name;
+      $('login-name').value = r.name;
+      show($('hint-btn'), false);
+      setText($('hint-text'), r.hint ? 'Hint: ' + r.hint : 'No hint was added for this diary.');
+      show($('visit-note'), true);
+      needGoogle = linkRead && GOOGLE_ON;
+      var signed = googleLive();
+      if (linkRead) {
+        setText($('read-note'), needGoogle
+          ? (signed ? 'Shared with you to read. Enter the password to open it.' : 'Shared with you to read. Sign in with Google first, so the owner knows who is reading.')
+          : 'Shared with you to read. Enter your name and the password to open it.');
+      }
+      show($('google-box'), needGoogle);
+      if (needGoogle) {
+        show($('google-btn'), !signed); show($('google-switch'), signed);
+        setText($('google-who'), signed ? 'Signed in with Google as ' + (G.name ? G.name + ' (' + G.email + ')' : G.email) : '');
+        show($('password-field'), signed); show($('hint-box'), signed); show($('login-submit'), signed);
+        (signed ? $('login-password') : $('google-btn')).focus();
+      } else {
+        show($('reader-field'), linkRead);
+        (linkRead ? $('login-reader') : $('login-password')).focus();
+      }
+    });
+  }
+
+  $('google-btn').addEventListener('click', googleStart);
+  $('google-switch').addEventListener('click', function () { googleForget(); googleStart(); });
+
+  $('hint-btn').addEventListener('click', function () {
+    var name = $('login-name').value.trim();
+    if (!name) { setText($('hint-text'), 'Type the name first, then ask for the hint.'); return; }
+    api('diary_hint', { p_name: name }).then(function (r) {
+      setText($('hint-text'), r.ok ? (r.hint ? 'Hint: ' + r.hint : 'No hint was added for this diary.') : msg(r.error));
+    });
+  });
+
+  $('login-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = $('login-name').value.trim(), password = $('login-password').value;
+    var reading = linkRead && !$('owner-field').hidden, reader = '';
+    if (reading && needGoogle) {
+      if (!googleLive()) { setText($('login-error'), 'Sign in with Google first.'); return; }
+      reader = G.name || G.email;
+    } else if (reading) {
+      reader = $('login-reader').value.trim();
+      if (reader.length < 2) { setText($('login-error'), 'Enter your name, so the owner knows who read the diary.'); return; }
+    }
+    if (!name || !password) { setText($('login-error'), 'Enter the name and the password.'); return; }
+    openDiary(name, password, reading, false, reader);
+  });
+
+  function openDiary(name, password, readOnly, quiet, viewer) {
+    var btn = $('login-submit');
+    btn.disabled = true; btn.textContent = 'Opening…';
+    return api('diary_open', { p_name: name, p_password: password, p_viewer: viewer || '', p_mode: readOnly ? 'read' : 'write', p_device: DEVICE, p_agent: AGENT }).then(function (r) {
+      btn.disabled = false; btn.textContent = 'Open diary';
+      if (!r.ok) {
+        store('session', SESSION_KEY, null);
+        if (quiet) showCover(''); else setText($('login-error'), msg(r.error));
+        return;
+      }
+      S.name = r.name; S.password = password; S.readOnly = !!readOnly;
+      S.metas = {}; S.cache = {}; S.entry = null; S.dirty = false; S.search = ''; S.searchDates = null;
+      (r.entries || []).forEach(function (m) { S.metas[m.date] = m; });
+      setCover(r.cover);
+      store('session', SESSION_KEY, JSON.stringify({ name: S.name, password: password, readOnly: S.readOnly, viewer: viewer || '' }));
+      startDiary();
+    });
+  }
+
+  function lock(message) {
+    clearTimeout(S.timer);
+    S.password = ''; S.entry = null; S.dirty = false; S.metas = {}; S.cache = {};
+    store('session', SESSION_KEY, null);
+    closeEmoji();
+    if (!linkName) setCover('emerald');
+    showCover(message || '');
+  }
+
+  /* ------------------------------------------------------------------
+     The diary
+  ------------------------------------------------------------------ */
+  var titleEl = $('entry-title'), bodyEl = $('entry-body');
+  var MOODS = [['😄', 'Great', '#e9a800'], ['😊', 'Happy', '#f0842c'], ['🥰', 'Loved', '#e4507b'], ['😌', 'Calm', '#259c85'],
+               ['🥳', 'Celebrating', '#9357e0'], ['😐', 'Okay', '#7c889e'], ['😴', 'Tired', '#6b78c4'], ['😔', 'Low', '#4f79ba'],
+               ['😢', 'Sad', '#2f66c4'], ['😰', 'Worried', '#a67b54'], ['😡', 'Angry', '#d23c3c'], ['🤒', 'Unwell', '#6fa655']];
+  function moodOf(emoji) { for (var i = 0; i < MOODS.length; i++) if (MOODS[i][0] === emoji) return MOODS[i]; return null; }
+
+  function startDiary() {
+    view('diary');
+    $('diary-title').textContent = possessive(S.name);
+    document.title = possessive(S.name);
+    show($('read-badge'), S.readOnly);
+    show($('share-btn'), !S.readOnly); show($('cover-btn'), !S.readOnly);
+    show($('write-mode'), !S.readOnly);
+    show($('read-mode'), S.readOnly);
+    show($('tools'), !S.readOnly);
+    $('search').value = '';
+    S.date = todayStr();
+    S.month = S.date.slice(0, 7);
+    renderHead(); renderCalendar(); renderList();
+    loadDay();
+  }
+
+  function renderHead() {
+    var d = fromStr(S.date);
+    $('day-num').textContent = String(d.getDate());
+    $('day-num').className = 'day-num' + (d.getDay() === 0 ? ' sun' : '');
+    $('day-week').textContent = DAYS[d.getDay()];
+    $('day-month').textContent = MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    $('day-count').textContent = 'Day ' + dayOfYear(d);
+    $('day-weekno').textContent = 'Week ' + isoWeek(d);
+    $('today-ribbon').setAttribute('aria-label', S.date === todayStr() ? "This is today's page" : "Go to today's page");
+  }
+
+  function renderCalendar() {
+    var y = Number(S.month.slice(0, 4)), m = Number(S.month.slice(5, 7)) - 1;
+    $('cal-title').textContent = MONTHS[m] + ' ' + y;
+    var grid = $('cal-grid'); grid.textContent = '';
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(function (w) {
+      grid.appendChild(el('div', { 'class': 'cal-dow' + (w === 'Sun' ? ' sun' : ''), text: w.slice(0, 2), 'aria-hidden': 'true' }));
+    });
+    var first = new Date(y, m, 1, 12), offset = (first.getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate(), i;
+    for (i = 0; i < offset; i++) grid.appendChild(el('div'));
+    var today = todayStr();
+    for (i = 1; i <= count; i++) {
+      (function (day) {
+        var ds = y + '-' + pad(m + 1) + '-' + pad(day), meta = S.metas[ds], dow = new Date(y, m, day, 12).getDay();
+        var mood = meta && moodOf(meta.mood);
+        var cls = 'cal-day' + (dow === 0 ? ' sun' : '') + (meta ? ' has' : '') + (ds === today ? ' today' : '') + (ds === S.date ? ' sel' : '');
+        var b = el('button', { type: 'button', 'class': cls, 'aria-label': longDate(ds) + (meta ? ', has an entry' + (mood ? ', ' + mood[1] : '') : ''), onclick: function () { goTo(ds); } });
+        if (mood) b.style.background = tint(mood[2], 0.26);
+        b.appendChild(document.createTextNode(String(day)));
+        if (meta) b.appendChild(meta.mood ? el('span', { 'class': 'cal-mark', text: meta.mood, 'aria-hidden': 'true' }) : el('span', { 'class': 'cal-dot', 'aria-hidden': 'true' }));
+        if (ds === S.date) b.setAttribute('aria-current', 'date');
+        grid.appendChild(b);
+      })(i);
+    }
+  }
+
+  function renderList() {
+    var list = $('entry-list'); list.textContent = '';
+    var dates = Object.keys(S.metas).sort().reverse();
+    if (S.searchDates) dates = dates.filter(function (d) { return S.searchDates.indexOf(d) > -1; });
+    dates.forEach(function (ds) {
+      var m = S.metas[ds], mood = moodOf(m.mood);
+      var text = el('span', { 'class': 'entry-text' });
+      if (m.mood) text.appendChild(document.createTextNode(m.mood + ' '));
+      if (m.title) text.appendChild(el('b', { text: m.title + ' ' }));
+      text.appendChild(document.createTextNode(m.snippet ? m.snippet.replace(/\s+/g, ' ') : (m.title ? '' : (m.photos ? (m.photos === 1 ? '1 photo' : m.photos + ' photos') : ''))));
+      var b = el('button', { type: 'button', 'class': 'entry-item' + (ds === S.date ? ' sel' : ''), onclick: function () { goTo(ds); } },
+        el('span', { 'class': 'entry-date', text: shortDate(ds) }), text);
+      if (mood) b.style.setProperty('--bar', mood[2]);
+      list.appendChild(el('li', null, b));
+    });
+    var empty = '';
+    if (!dates.length) {
+      empty = S.searchDates ? 'Nothing found for "' + S.search + '".' : (S.readOnly ? 'Nothing has been written yet.' : "No entries yet. Today's page is waiting.");
+    }
+    setText($('list-empty'), empty);
+  }
+
+  function blank(date) { return { date: date, title: '', mood: '', body: '', photos: [] }; }
+
+  function setBusy(on) {
+    $('page-day').classList.toggle('busy', on);
+    titleEl.disabled = on; bodyEl.disabled = on;
+  }
+  function setStatus(text, bad) { var s = $('save-status'); s.textContent = text || ''; s.className = 'save-status' + (bad ? ' bad' : ''); }
+  function notice(text) { setText($('day-notice'), text || ''); }
+  function paintMood() {
+    var mood = S.entry && moodOf(S.entry.mood);
+    $('page-day').style.setProperty('--wash', mood ? tint(mood[2], 0.17) : 'transparent');
+    var chip = $('mood-name');
+    setText(chip, mood ? mood[1] : '');
+    if (mood) chip.style.background = mood[2];
+  }
+
+  function loadDay() {
+    var token = ++S.loadToken, date = S.date;
+    S.entry = null; notice(''); setStatus(''); paintMood();
+    show($('delete-confirm'), false);
+    var cached = S.cache[date];
+    if (cached || !S.metas[date]) {
+      S.entry = cached || (S.cache[date] = blank(date));
+      renderEntry();
+      return Promise.resolve();
+    }
+    setBusy(true); titleEl.value = ''; bodyEl.value = ''; grow(); $('photos').textContent = '';
+    return call('diary_get_entry', { p_date: date }).then(function (r) {
+      if (token !== S.loadToken) return;
+      setBusy(false);
+      if (!r.ok) { if (r.error !== 'invalid') notice(msg(r.error)); return; }
+      var e = r.entry;
+      S.entry = S.cache[date] = e ? { date: date, title: e.title || '', mood: e.mood || '', body: e.body || '', photos: e.photos || [] } : blank(date);
+      renderEntry();
+    });
+  }
+
+  function renderEntry() {
+    var e = S.entry; if (!e) return;
+    setBusy(false);
+    titleEl.value = e.title; bodyEl.value = e.body; grow();
+    renderMoods(); renderPhotos(); paintMood();
+    show($('delete-btn'), !S.readOnly && !!S.metas[e.date]);
+    if (S.readOnly) {
+      var has = !!(e.title || e.body || e.mood || e.photos.length), mood = moodOf(e.mood), rm = $('read-mood');
+      rm.textContent = '';
+      if (e.mood) {
+        rm.appendChild(document.createTextNode(e.mood));
+        if (mood) { var chip = el('span', { 'class': 'mood-name', text: mood[1] }); chip.style.background = mood[2]; rm.appendChild(chip); }
+      }
+      show(rm, !!e.mood);
+      setText($('read-title'), e.title);
+      setText($('read-body'), e.body);
+      show($('read-empty'), !has);
+    }
+    var body = $('day-body'); body.classList.remove('page-turn'); void body.offsetWidth; body.classList.add('page-turn');
+  }
+
+  function renderMoods() {
+    var row = $('mood-row'); row.textContent = '';
+    MOODS.forEach(function (m) {
+      var b = el('button', {
+        type: 'button', 'class': 'mood', text: m[0], title: m[1], 'aria-label': m[1],
+        'aria-pressed': String(!!S.entry && S.entry.mood === m[0]),
+        onclick: function () {
+          if (!S.entry) return;
+          S.entry.mood = S.entry.mood === m[0] ? '' : m[0];
+          renderMoods(); paintMood(); touch();
+        }
+      });
+      b.style.setProperty('--m', m[2]); b.style.setProperty('--soft', tint(m[2], 0.16)); b.style.setProperty('--strong', tint(m[2], 0.36));
+      row.appendChild(b);
+    });
+  }
+
+  function renderPhotos() {
+    var box = $('photos'); box.textContent = '';
+    if (!S.entry) return;
+    S.entry.photos.forEach(function (p, i) {
+      if (!/^data:image\/(jpeg|png|webp|gif);base64,/.test(p.data)) return;
+      var img = el('img', { src: p.data, alt: 'Photo ' + (i + 1) + ' on this page', loading: 'lazy' });
+      var open = el('button', { type: 'button', 'class': 'photo-open', 'aria-label': 'Open photo ' + (i + 1), onclick: function () {
+        $('lightbox-img').src = p.data; $('lightbox').showModal();
+      } }, img);
+      var card = el('div', { 'class': 'photo' }, open);
+      if (!S.readOnly) {
+        var rm = el('button', { type: 'button', 'class': 'photo-remove', 'aria-label': 'Remove photo ' + (i + 1) });
+        rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        rm.addEventListener('click', function () {
+          if (!rm.classList.contains('armed')) {
+            rm.classList.add('armed'); rm.textContent = 'Remove';
+            setTimeout(function () { if (rm.isConnected) renderPhotos(); }, 4000);
+            return;
+          }
+          removePhoto(p.id);
+        });
+        card.appendChild(rm);
+      }
+      box.appendChild(card);
+    });
+  }
+
+  function grow() { bodyEl.style.height = 'auto'; bodyEl.style.height = Math.max(bodyEl.scrollHeight, 34 * 11) + 'px'; }
+
+  /* ---- saving ---- */
+  function touch() {
+    if (S.readOnly || !S.entry) return;
+    S.dirty = true; setStatus('Not saved yet');
+    clearTimeout(S.timer);
+    S.timer = setTimeout(save, 1500);
+  }
+
+  function setMeta(e) {
+    S.metas[e.date] = { date: e.date, title: e.title, mood: e.mood, snippet: e.body.slice(0, 160), photos: e.photos.length };
+  }
+
+  function save() {
+    clearTimeout(S.timer);
+    if (S.readOnly || !S.entry) return Promise.resolve(true);
+    if (S.saving) return S.saving.then(function () { return S.dirty ? save() : true; });
+    if (!S.dirty) return Promise.resolve(true);
+    var e = S.entry, title = titleEl.value.trim(), body = bodyEl.value, mood = e.mood;
+    var empty = !title && !body.trim() && !mood && !e.photos.length;
+    S.dirty = false; setStatus('Saving…');
+    var job = empty
+      ? (S.metas[e.date] ? call('diary_delete_entry', { p_date: e.date }) : Promise.resolve({ ok: true }))
+      : call('diary_save_entry', { p_date: e.date, p_title: title, p_mood: mood, p_body: body });
+    S.saving = job.then(function (r) {
+      S.saving = null;
+      if (!r.ok) {
+        if (r.error === 'invalid') return false;
+        S.dirty = true; setStatus('Not saved. ' + msg(r.error), true);
+        return false;
+      }
+      e.title = title; e.body = body;
+      if (empty) delete S.metas[e.date]; else setMeta(e);
+      setStatus(empty ? '' : 'Saved at ' + timeNow());
+      if (S.entry === e) show($('delete-btn'), !!S.metas[e.date]);
+      renderCalendar(); renderList();
+      return true;
+    });
+    return S.saving;
+  }
+
+  titleEl.addEventListener('input', touch);
+  bodyEl.addEventListener('input', function () { grow(); touch(); });
+  titleEl.addEventListener('focus', function () { S.lastField = titleEl; });
+  bodyEl.addEventListener('focus', function () { S.lastField = bodyEl; });
+  $('save-btn').addEventListener('click', function () { S.dirty = S.dirty || !!S.entry; save(); });
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's' && !views.diary.hidden && !S.readOnly) { ev.preventDefault(); S.dirty = true; save(); }
+  });
+  window.addEventListener('beforeunload', function (ev) { if (S.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
+  window.addEventListener('resize', function () { if (!views.diary.hidden) grow(); });
+
+  /* ---- moving between days ---- */
+  function goTo(date) {
+    closeEmoji();
+    return save().then(function (ok) {
+      if (!ok && S.dirty) { notice("This page couldn't be saved, so it stays open. Check your internet and press Save."); closeIndex(); return; }
+      if (views.diary.hidden) return;
+      S.date = date; S.month = date.slice(0, 7);
+      renderHead(); renderCalendar(); renderList(); closeIndex();
+      return loadDay();
+    });
+  }
+  $('prev-day').addEventListener('click', function () { goTo(addDays(S.date, -1)); });
+  $('next-day').addEventListener('click', function () { goTo(addDays(S.date, 1)); });
+  $('today-ribbon').addEventListener('click', function () { goTo(todayStr()); });
+  function shiftMonth(n) {
+    var y = Number(S.month.slice(0, 4)), m = Number(S.month.slice(5, 7)) - 1 + n;
+    var d = new Date(y, m, 1, 12); S.month = d.getFullYear() + '-' + pad(d.getMonth() + 1); renderCalendar();
+  }
+  $('cal-prev').addEventListener('click', function () { shiftMonth(-1); });
+  $('cal-next').addEventListener('click', function () { shiftMonth(1); });
+  function closeIndex() { $('book').classList.remove('index-open'); }
+  $('index-btn').addEventListener('click', function () { $('book').classList.add('index-open'); $('index-close').focus(); });
+  $('index-close').addEventListener('click', closeIndex);
+
+  /* ---- search ---- */
+  var searchTimer = null;
+  $('search').addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    var q = this.value.trim();
+    searchTimer = setTimeout(function () {
+      S.search = q;
+      if (!q) { S.searchDates = null; renderList(); return; }
+      call('diary_search', { p_query: q }).then(function (r) {
+        if (S.search !== q) return;
+        S.searchDates = r.ok ? r.dates : []; renderList();
+      });
+    }, 350);
+  });
+
+  /* ---- deleting a page ---- */
+  $('delete-btn').addEventListener('click', function () {
+    $('delete-question').textContent = 'Delete everything on ' + longDate(S.date) + '? This cannot be undone.';
+    show($('delete-confirm'), true); show($('delete-btn'), false);
+  });
+  $('delete-no').addEventListener('click', function () { show($('delete-confirm'), false); show($('delete-btn'), !!S.metas[S.date]); });
+  $('delete-yes').addEventListener('click', function () {
+    var date = S.date; clearTimeout(S.timer); S.dirty = false;
+    call('diary_delete_entry', { p_date: date }).then(function (r) {
+      show($('delete-confirm'), false);
+      if (!r.ok) { if (r.error !== 'invalid') notice(msg(r.error)); return; }
+      delete S.metas[date]; S.cache[date] = blank(date);
+      if (S.date === date) { S.entry = S.cache[date]; renderEntry(); setStatus('Page deleted'); }
+      renderCalendar(); renderList();
+    });
+  });
+
+  /* ---- photos ---- */
+  $('photo-btn').addEventListener('click', function () { $('photo-input').click(); });
+  $('photo-input').addEventListener('change', function () { var files = Array.prototype.slice.call(this.files || []); this.value = ''; addPhotos(files); });
+
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        try {
+          var max = 1400, q = 0.82, out = '', i, s, c, ctx;
+          for (i = 0; i < 5; i++) {
+            s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+            c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+            ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+            out = c.toDataURL('image/jpeg', q);
+            if (out.length < 900000) break;
+            max = Math.round(max * 0.75); q -= 0.07;
+          }
+          URL.revokeObjectURL(url);
+          if (out.length < 1400000) resolve(out); else reject(new Error('too_big'));
+        } catch (err) { URL.revokeObjectURL(url); reject(err); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+      img.src = url;
+    });
+  }
+
+  function addPhotos(files) {
+    var entry = S.entry; if (!entry || S.readOnly || !files.length) return;
+    notice('');
+    var i = 0, added = 0;
+    function next() {
+      if (i >= files.length) { finish(); return; }
+      if (entry.photos.length >= 10) { notice(msg('too_many')); finish(); return; }
+      var file = files[i++];
+      setStatus('Adding photo ' + i + ' of ' + files.length + '…');
+      shrink(file).then(function (data) {
+        return call('diary_add_photo', { p_date: entry.date, p_data: data }).then(function (r) {
+          if (!r.ok) { if (r.error !== 'invalid') notice(msg(r.error)); finish(); return; }
+          entry.photos.push({ id: r.id, data: data }); added++;
+          if (!S.metas[entry.date]) setMeta({ date: entry.date, title: '', mood: '', body: '', photos: entry.photos });
+          S.metas[entry.date].photos = entry.photos.length;
+          if (S.entry === entry) { renderPhotos(); show($('delete-btn'), true); }
+          next();
+        });
+      }, function (err) {
+        notice(err && err.message === 'too_big' ? msg('too_big') : 'Could not read "' + file.name + '". Try a JPG or PNG photo.');
+        next();
+      });
+    }
+    function finish() {
+      if (S.entry === entry) setStatus(S.dirty ? 'Not saved yet' : (added ? 'Saved at ' + timeNow() : ''));
+      renderCalendar(); renderList();
+    }
+    next();
+  }
+
+  function removePhoto(id) {
+    var entry = S.entry; if (!entry) return;
+    call('diary_delete_photo', { p_photo_id: id }).then(function (r) {
+      if (!r.ok) { if (r.error !== 'invalid') notice(msg(r.error)); renderPhotos(); return; }
+      entry.photos = entry.photos.filter(function (p) { return p.id !== id; });
+      if (S.metas[entry.date]) S.metas[entry.date].photos = entry.photos.length;
+      if (S.entry === entry) renderPhotos();
+      renderList();
+    });
+  }
+  $('lightbox-close').addEventListener('click', function () { $('lightbox').close(); });
+  $('lightbox').addEventListener('click', function (ev) { if (ev.target === this) this.close(); });
+
+  /* ---- emoji ---- */
+  var EMOJI = {
+    'Faces': '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😋 😛 😜 🤪 😎 🤓 🥳 😏 😒 😞 😔 😟 😕 🙁 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤯 😳 🥵 🥶 😱 😨 😰 😥 🤗 🤔 🤭 🤫 😶 😐 😑 😬 🙄 😯 😴 🤤 😪 😵 🤐 🥴 🤢 🤧 😷 🤒 🤕',
+    'Love': '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 😻 💑 💏 💌 🌹 💐 🫶 💍 👑 🎀',
+    'People': '👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👋 ✋ 👏 🙌 🤝 🙏 💪 ✍️ 🤳 👀 👶 🧒 👦 👧 🧑 👨 👩 🧓 👴 👵 👪 💃 🕺 🧘 🏃 🚶',
+    'Nature': '☀️ 🌤️ ⛅ ☁️ 🌦️ 🌧️ ⛈️ ❄️ 🌈 🌙 ⭐ 🌟 ✨ 🔥 💧 🌊 🌸 🌼 🌻 🌺 🌷 🍀 🌿 🌳 🌴 🍂 🍁 🐶 🐱 🐭 🐰 🦊 🐻 🐼 🐯 🦁 🐮 🐷 🐵 🐔 🐦 🦋 🐝 🐢 🐟',
+    'Food': '☕ 🍵 🥛 🧃 🥤 🍎 🍌 🍊 🍇 🍓 🥭 🍉 🍍 🥥 🍅 🥔 🥕 🌽 🌶️ 🍞 🫓 🧀 🍚 🍛 🍜 🍝 🍕 🍔 🍟 🌮 🥗 🍲 🥘 🍳 🍪 🍰 🎂 🍫 🍬 🍦 🍩 🍿 🧈 🍯',
+    'Fun': '🎉 🎊 🎈 🎁 🏆 🥇 ⚽ 🏏 🏀 🏸 🎾 🏐 🏓 🎯 🎮 🎲 🧩 🎨 🎬 🎤 🎧 🎵 🎶 🎸 🎹 🥁 📚 📖 ✏️ 📝 🎓 🏋️ 🚴 🏊 🪁 🪔 🎆 🎇',
+    'Places': '🏠 🏡 🏢 🏫 🏥 🛕 🕌 ⛪ 🏖️ 🏝️ ⛰️ 🏔️ 🏕️ 🌆 🌃 🌉 🚗 🚕 🛺 🚌 🚆 🚇 ✈️ 🚀 🛵 🏍️ 🚲 ⛵ 🚢 🗺️ 🧳 ⛽ 🚦',
+    'Things': '📱 💻 ⌚ 📷 🎥 📺 💡 🔑 🔒 💰 💳 🛒 🛍️ 💊 🩺 🧸 🛏️ 🚿 🧹 ⏰ 📅 📌 ✅ ❌ ❗ ❓ 💯 ⚡ 💤 💭 💬 🔔 👓 👗 👟'
+  };
+  var emojiTab = 'Faces';
+  function renderEmoji() {
+    var tabs = $('emoji-tabs'), grid = $('emoji-grid'); tabs.textContent = ''; grid.textContent = '';
+    Object.keys(EMOJI).forEach(function (name) {
+      tabs.appendChild(el('button', { type: 'button', 'class': 'emoji-tab', role: 'tab', 'aria-selected': String(name === emojiTab), text: name,
+        onclick: function () { emojiTab = name; renderEmoji(); } }));
+    });
+    EMOJI[emojiTab].split(' ').forEach(function (ch) {
+      grid.appendChild(el('button', { type: 'button', 'class': 'emoji', text: ch, 'aria-label': 'Add ' + ch, onclick: function () { insertEmoji(ch); } }));
+    });
+    grid.scrollTop = 0;
+  }
+  function insertEmoji(ch) {
+    var f = S.lastField === titleEl ? titleEl : bodyEl;
+    var s = typeof f.selectionStart === 'number' ? f.selectionStart : f.value.length;
+    var e = typeof f.selectionEnd === 'number' ? f.selectionEnd : s;
+    f.setRangeText(ch, s, e, 'end');
+    if (f === bodyEl) grow();
+    touch();
+  }
+  function closeEmoji() {
+    if ($('emoji-pop').hidden) return;
+    show($('emoji-pop'), false); $('emoji-btn').setAttribute('aria-expanded', 'false');
+  }
+  $('emoji-btn').addEventListener('click', function () {
+    var open = $('emoji-pop').hidden;
+    if (open) { renderEmoji(); show($('emoji-pop'), true); this.setAttribute('aria-expanded', 'true'); } else closeEmoji();
+  });
+  document.addEventListener('click', function (ev) {
+    if ($('emoji-pop').hidden || !ev.target.isConnected) return;
+    if (!$('emoji-pop').contains(ev.target) && !$('emoji-btn').contains(ev.target)) closeEmoji();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { closeEmoji(); closeIndex(); } });
+
+  /* ---- handwriting or typed text ---- */
+  function applyFont(hand) {
+    document.body.classList.toggle('typed', !hand);
+    $('font-btn').setAttribute('aria-pressed', String(hand));
+    grow();
+  }
+  var fontPref = store('local', 'dear-diary-font') || 'hand';
+  $('font-btn').addEventListener('click', function () {
+    fontPref = fontPref === 'hand' ? 'typed' : 'hand';
+    store('local', 'dear-diary-font', fontPref);
+    applyFont(fontPref === 'hand');
+  });
+  applyFont(fontPref === 'hand');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(grow);
+
+  /* ---- cover colour ---- */
+  function renderSwatches() {
+    var box = $('swatches'); box.textContent = '';
+    COVERS.forEach(function (c) {
+      var chip = el('i'); chip.style.setProperty('--c', c[2]);
+      box.appendChild(el('button', { type: 'button', 'class': 'swatch', 'aria-pressed': String(S.cover === c[0]), onclick: function () {
+        var before = S.cover;
+        setCover(c[0]); renderSwatches(); setText($('cover-error'), '');
+        call('diary_set_cover', { p_cover: c[0] }).then(function (r) {
+          if (!r.ok && r.error !== 'invalid') { setCover(before); renderSwatches(); setText($('cover-error'), msg(r.error)); }
+        });
+      } }, chip, el('span', { text: c[1] })));
+    });
+  }
+  $('cover-btn').addEventListener('click', function () { setText($('cover-error'), ''); renderSwatches(); $('cover-dialog').showModal(); });
+  $('cover-close').addEventListener('click', function () { $('cover-dialog').close(); });
+
+  /* ---- share and lock ---- */
+  function baseUrl() { return location.origin + location.pathname; }
+  function ownLink(name) { return baseUrl() + '?d=' + encodeURIComponent(name); }
+  function copyFrom(input, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(done, function () { input.select(); document.execCommand('copy'); done(); });
+    else { input.select(); document.execCommand('copy'); done(); }
+  }
+  $('share-btn').addEventListener('click', function () {
+    $('share-read').value = ownLink(S.name) + '&mode=read';
+    $('share-own').value = ownLink(S.name);
+    $('share-dialog').showModal();
+  });
+  $('share-close').addEventListener('click', function () { $('share-dialog').close(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    btn.addEventListener('click', function () { copyFrom($(btn.getAttribute('data-copy')), btn); });
+  });
+  $('lock-btn').addEventListener('click', function () {
+    save().then(function (ok) {
+      if (!ok && S.dirty) { notice("This page couldn't be saved, so the diary stays open. Check your internet and press Save."); return; }
+      lock('');
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Admin
+  ------------------------------------------------------------------ */
+  var adminPassword = '';
+  var A = { diaries: [], views: [], filter: '' };
+  function adminCall(fn, extra) {
+    var args = { p_admin_password: adminPassword }, k;
+    for (k in extra) args[k] = extra[k];
+    return api(fn, args);
+  }
+  $('admin-login').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    adminPassword = $('admin-password').value;
+    if (!adminPassword) { setText($('admin-error'), 'Enter the admin password.'); return; }
+    adminCall('diary_admin_list', {}).then(function (r) {
+      if (!r.ok) { adminPassword = ''; setText($('admin-error'), r.error === 'invalid' ? "That isn't the admin password." : msg(r.error)); return; }
+      A.diaries = r.diaries;
+      show($('admin-login'), false); show($('admin-panel'), true);
+      renderAdmin();
+      refreshViews();
+    });
+  });
+  function refreshAdmin() {
+    return adminCall('diary_admin_list', {}).then(function (r) { if (r.ok) { A.diaries = r.diaries; renderAdmin(); } return refreshViews(); });
+  }
+  function refreshViews() {
+    return adminCall('diary_admin_views', { p_name: '' }).then(function (r) { if (r.ok) { A.views = r.views; renderAdmin(); } });
+  }
+  $('visit-refresh').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    refreshAdmin().then(function () { b.disabled = false; });
+  });
+  $('visit-filter').addEventListener('change', function () { A.filter = this.value; renderPeople(); });
+
+  /* One person may use several devices, and one device may first open the link and sign in later.
+     Work out the best identity for each device, then group the visits by that identity. */
+  function groupViews(rows) {
+    var ident = {}, groups = {}, order = [];
+    function rank(c) { return !c ? 0 : c.charAt(0) === 'e' ? 3 : c === 'owner' ? 2 : 1; }
+    function own(v) { return v.email ? 'e:' + v.email.toLowerCase() : v.mode === 'write' ? 'owner' : v.viewer ? 'n:' + v.viewer.toLowerCase() : ''; }
+    rows.forEach(function (v) {
+      if (!v.device) return;
+      var dk = v.diary + '|' + v.device, c = own(v);
+      if (rank(c) > rank(ident[dk])) ident[dk] = c;
+    });
+    rows.forEach(function (v) {
+      var id = (v.device && ident[v.diary + '|' + v.device]) || own(v) || 'd:' + (v.device || 'unknown');
+      var key = v.diary + '|' + id, g = groups[key];
+      if (!g) { g = groups[key] = { diary: v.diary, id: id, name: '', email: '', agent: '', device: v.device || '', rank: 0, visits: [], last: v.at }; order.push(g); }
+      g.visits.push(v);
+      if (!g.name && v.viewer) g.name = v.viewer;
+      if (!g.email && v.email) g.email = v.email;
+      if (!g.agent && v.agent) g.agent = v.agent;
+      var r = v.mode === 'write' ? 3 : v.mode === 'read' ? 2 : 1;
+      if (r > g.rank) g.rank = r;
+    });
+    return order;
+  }
+  var HOW = { write: "Owner's link", read: 'Reading link', link: 'Opened the link, did not sign in' };
+  var AVATAR = ['#0f4c3a', '#1c3d86', '#7d1d35', '#4b2468', '#0d5a69', '#b5531b', '#9a6a00', '#a23b6d'];
+  function chip(text, bg, fg) { var c = el('span', { 'class': 'chip', text: text }); c.style.setProperty('--bg', bg); c.style.setProperty('--fg', fg); return c; }
+
+  function renderAdmin() {
+    var groupsAll = groupViews(A.views);
+    var tiles = $('admin-tiles'); tiles.textContent = '';
+    [[A.diaries.length, A.diaries.length === 1 ? 'Diary' : 'Diaries', '#1f7358', '#0f4c3a'],
+     [A.views.length, A.views.length === 1 ? 'Visit' : 'Visits', '#3260bd', '#1c3d86'],
+     [groupsAll.length, groupsAll.length === 1 ? 'Person' : 'People', '#ab3352', '#7d1d35']].forEach(function (t) {
+      var tile = el('div', { 'class': 'tile' }, el('b', { text: String(t[0]) }), el('span', { text: t[1] }));
+      tile.style.setProperty('--a', t[2]); tile.style.setProperty('--b', t[3]);
+      tiles.appendChild(tile);
+    });
+
+    var list = $('admin-list'); list.textContent = '';
+    show($('admin-empty'), !A.diaries.length);
+    A.diaries.forEach(function (d) {
+      var li = el('li'); li.style.setProperty('--c', coverHex(d.cover));
+      var mine = groupsAll.filter(function (g) { return g.diary === d.name; });
+      var visits = mine.reduce(function (n, g) { return n + g.visits.length; }, 0);
+      var meta = d.entries ? (d.entries === 1 ? '1 entry' : d.entries + ' entries') + ', last written on ' + longDate(d.last_entry) : 'No entries yet';
+      li.appendChild(el('div', { 'class': 'admin-name', text: d.name }));
+      li.appendChild(el('p', { 'class': 'admin-meta', text: meta + '. ' + (d.hint ? 'Hint: ' + d.hint : 'No hint.') }));
+      li.appendChild(el('p', { 'class': 'admin-meta', text: visits
+        ? 'Opened ' + (visits === 1 ? 'once' : visits + ' times') + ' by ' + (mine.length === 1 ? '1 person' : mine.length + ' people') + ', last on ' + dateTime(d.last_view || mine[0].last) + '.'
+        : 'Not opened yet.' }));
+      var linkBox = el('input', { type: 'text', readonly: '', 'class': 'box-input', value: ownLink(d.name), 'aria-label': 'Link to ' + possessive(d.name) });
+      var copyBtn = el('button', { type: 'button', 'class': 'btn', text: 'Copy link' });
+      copyBtn.addEventListener('click', function () { copyFrom(linkBox, copyBtn); });
+      var area = el('div', { 'class': 'stack' });
+      var viewsBtn = el('button', { type: 'button', 'class': 'btn', text: 'See who opened it', onclick: function () {
+        A.filter = d.name; renderPeople(); $('visitors').scrollIntoView({ block: 'start' }); $('visit-filter').focus();
+      } });
+      var changeBtn = el('button', { type: 'button', 'class': 'btn', text: 'Change password or hint', onclick: function () { editForm(d, area); } });
+      var delBtn = el('button', { type: 'button', 'class': 'btn btn-danger', text: 'Delete', onclick: function () { deleteForm(d, area); } });
+      li.appendChild(el('div', { 'class': 'copy-row' }, linkBox, copyBtn));
+      li.appendChild(el('div', { 'class': 'row' }, viewsBtn, changeBtn, delBtn));
+      li.appendChild(area);
+      list.appendChild(li);
+    });
+
+    var sel = $('visit-filter'); sel.textContent = '';
+    sel.appendChild(el('option', { value: '', text: 'All diaries' }));
+    A.diaries.forEach(function (d) { sel.appendChild(el('option', { value: d.name, text: possessive(d.name) })); });
+    if (A.filter && !A.diaries.some(function (d) { return d.name === A.filter; })) A.filter = '';
+    renderPeople();
+  }
+
+  function renderPeople() {
+    $('visit-filter').value = A.filter;
+    var rows = A.filter ? A.views.filter(function (v) { return v.diary === A.filter; }) : A.views;
+    var groups = groupViews(rows), box = $('people'); box.textContent = '';
+    var never = groups.filter(function (g) { return g.rank === 1; }).length;
+    $('visit-summary').textContent = !rows.length
+      ? (A.filter ? 'Nobody has opened this diary yet.' : 'Nobody has opened a diary yet.')
+      : (rows.length === 1 ? '1 visit' : rows.length + ' visits') + ' by ' + (groups.length === 1 ? '1 person' : groups.length + ' people') + '.' +
+        (never ? ' ' + (never === 1 ? '1 of them' : never + ' of them') + ' opened the link but did not sign in.' : '');
+    groups.forEach(function (g, gi) {
+      var title = g.id === 'owner' ? g.diary + ' (the owner)' : (g.name || g.email || 'Unnamed visitor');
+      var sub = [];
+      if (g.email && g.email !== title) sub.push(g.email);
+      if (g.agent) sub.push(g.agent);
+      if (!g.name && !g.email && g.device) sub.push('device ' + g.device);
+      var initial = (g.name || g.email || '?').charAt(0).toUpperCase();
+      var seed = 0, i; for (i = 0; i < g.id.length; i++) seed = (seed * 31 + g.id.charCodeAt(i)) % 997;
+      var av = el('div', { 'class': 'avatar', text: initial, 'aria-hidden': 'true' }); av.style.setProperty('--c', AVATAR[seed % AVATAR.length]);
+      var li = el('li', { 'class': 'person' }, av,
+        el('div', null, el('div', { 'class': 'person-name', text: title }), el('div', { 'class': 'person-sub', text: sub.join(', ') })),
+        el('div', { 'class': 'person-count' }, el('b', { text: String(g.visits.length) }), el('span', { text: g.visits.length === 1 ? 'visit' : 'visits' })));
+      var foot = el('div', { 'class': 'person-foot' });
+      foot.appendChild(g.rank === 3 ? chip('Owner', '#dcefe6', '#0f4c3a') : g.rank === 2 ? chip('Reader', '#e1e8f8', '#1c3d86') : chip('Did not sign in', '#fbe9d9', '#8a3d10'));
+      if (g.email) foot.appendChild(chip('Google', '#f3e9f8', '#4b2468'));
+      if (!A.filter) foot.appendChild(el('span', { text: possessive(g.diary) }));
+      foot.appendChild(el('span', { text: 'Last visit ' + dateTime(g.last) }));
+      var times = el('ul', { 'class': 'times', id: 'times-' + gi, hidden: '' });
+      g.visits.forEach(function (v) {
+        times.appendChild(el('li', null, el('b', { text: dateTime(v.at) }), el('span', { text: HOW[v.mode] || v.mode })));
+      });
+      var toggle = el('button', { type: 'button', 'class': 'link', text: 'Show every visit', 'aria-expanded': 'false', 'aria-controls': 'times-' + gi });
+      toggle.addEventListener('click', function () {
+        var open = times.hidden; times.hidden = !open;
+        toggle.textContent = open ? 'Hide the visits' : 'Show every visit'; toggle.setAttribute('aria-expanded', String(open));
+      });
+      foot.appendChild(toggle);
+      li.appendChild(foot); li.appendChild(times);
+      box.appendChild(li);
+    });
+  }
+
+  function editForm(d, area) {
+    area.textContent = '';
+    var pw = el('input', { type: 'text', 'class': 'box-input', maxlength: '200', autocomplete: 'off', id: 'edit-pw' });
+    var hint = el('input', { type: 'text', 'class': 'box-input', maxlength: '200', autocomplete: 'off', id: 'edit-hint', value: d.hint || '' });
+    var err = el('p', { 'class': 'form-error', role: 'alert', hidden: '' });
+    var form = el('form', { 'class': 'stack', novalidate: '' },
+      el('div', { 'class': 'grid2' },
+        el('div', { 'class': 'field' }, el('label', { 'for': 'edit-pw', text: 'New password' }), pw, el('small', { text: 'Leave empty to keep the current password.' })),
+        el('div', { 'class': 'field' }, el('label', { 'for': 'edit-hint', text: 'Password hint' }), hint)),
+      err,
+      el('div', { 'class': 'row' },
+        el('button', { type: 'submit', 'class': 'btn btn-primary', text: 'Save changes' }),
+        el('button', { type: 'button', 'class': 'btn', text: 'Cancel', onclick: function () { area.textContent = ''; } })));
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      adminCall('diary_admin_update', { p_name: d.name, p_new_password: pw.value, p_new_hint: hint.value }).then(function (r) {
+        if (!r.ok) { setText(err, msg(r.error)); return; }
+        refreshAdmin();
+      });
+    });
+    area.appendChild(form); pw.focus();
+  }
+  function deleteForm(d, area) {
+    area.textContent = '';
+    var err = el('p', { 'class': 'form-error', role: 'alert', hidden: '' });
+    area.appendChild(el('div', { 'class': 'confirm' },
+      el('p', { text: 'Delete ' + possessive(d.name) + ' and everything written in it? This cannot be undone.' }),
+      el('button', { type: 'button', 'class': 'btn btn-danger', text: 'Delete diary', onclick: function () {
+        adminCall('diary_admin_delete', { p_name: d.name }).then(function (r) { if (!r.ok) { setText(err, msg(r.error)); return; } refreshAdmin(); });
+      } }),
+      el('button', { type: 'button', 'class': 'btn', text: 'Keep it', onclick: function () { area.textContent = ''; } })));
+    area.appendChild(err);
+  }
+  $('admin-create').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    show($('create-ok'), false);
+    adminCall('diary_admin_create', { p_name: $('new-name').value, p_password: $('new-password').value, p_hint: $('new-hint').value }).then(function (r) {
+      if (!r.ok) { setText($('create-error'), msg(r.error)); return; }
+      setText($('create-error'), '');
+      setText($('create-ok'), possessive(r.name) + ' is ready. Copy its link from the list above.');
+      $('new-name').value = ''; $('new-password').value = ''; $('new-hint').value = '';
+      refreshAdmin();
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Start
+  ------------------------------------------------------------------ */
+  show($('demo-banner'), !ONLINE);
+  if (params.has('admin')) {
+    view('admin'); document.title = 'Diary admin'; $('admin-password').focus();
+  } else {
+    var saved = null;
+    try { saved = JSON.parse(store('session', SESSION_KEY)); } catch (e) {}
+    var sameDiary = saved && saved.name && saved.password && (!linkName || linkName.toLowerCase() === String(saved.name).toLowerCase());
+    // A refresh keeps the diary open in the same way it was opened; it never turns a reader into a writer.
+    if (sameDiary && (!linkName || linkRead === !!saved.readOnly)) openDiary(saved.name, saved.password, !!saved.readOnly, true, saved.viewer || '');
+    else showCover('');
+  }
+})();
+</script>
+</body>
+</html>
